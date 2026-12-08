@@ -254,45 +254,45 @@ public class Program
 
     #region Option 5: List all Customers (with accounts) (Eager Loading)
 
-    private static void ListCustomers()
-    {
-        Console.WriteLine("\n--- All Customers ---\n");
+    //private static void ListCustomers()
+    //{
+    //    Console.WriteLine("\n--- All Customers ---\n");
 
         
-        var customers = _context.Customers
-            .Include(c => c.CustomerAccounts)           
-                .ThenInclude(ca => ca.Account)          
-                    .ThenInclude(a => a.Branch)         
-            .AsNoTracking()                            
-            .OrderBy(c => c.Id)
-            .ToList();
+    //    var customers = _context.Customers
+    //        .Include(c => c.CustomerAccounts)           
+    //            .ThenInclude(ca => ca.Account)          
+    //                .ThenInclude(a => a.Branch)         
+    //        .AsNoTracking()                            
+    //        .OrderBy(c => c.Id)
+    //        .ToList();
 
-        if (customers.Count == 0)
-        {
-            ConsoleHelper.Info("  (no customers yet)");
-            return;
-        }
+    //    if (customers.Count == 0)
+    //    {
+    //        ConsoleHelper.Info("  (no customers yet)");
+    //        return;
+    //    }
 
-        foreach (var c in customers)
-        {
-            Console.WriteLine($"  #{c.Id} {c.FullName} ({c.CustomerType})");
+    //    foreach (var c in customers)
+    //    {
+    //        Console.WriteLine($"  #{c.Id} {c.FullName} ({c.CustomerType})");
 
-            if (c.CustomerAccounts.Count == 0)
-            {
-                Console.WriteLine("      (no accounts)");
-                continue;
-            }
+    //        if (c.CustomerAccounts.Count == 0)
+    //        {
+    //            Console.WriteLine("      (no accounts)");
+    //            continue;
+    //        }
 
-            foreach (var ca in c.CustomerAccounts)
-            {
-                var a = ca.Account;
-                Console.WriteLine(
-                    $"      {a.AccountNumber,-10} {a.AccountType,-9} " +
-                    $"Balance: {a.CurrentBalance,12:N2}   " +
-                    $"{ca.OwnershipType,-9} {ca.AccountStatus,-7} @ {a.Branch.Name}");
-            }
-        }
-    }
+    //        foreach (var ca in c.CustomerAccounts)
+    //        {
+    //            var a = ca.Account;
+    //            Console.WriteLine(
+    //                $"      {a.AccountNumber,-10} {a.AccountType,-9} " +
+    //                $"Balance: {a.CurrentBalance,12:N2}   " +
+    //                $"{ca.OwnershipType,-9} {ca.AccountStatus,-7} @ {a.Branch.Name}");
+    //        }
+    //    }
+    //}
 
     #endregion
 }
