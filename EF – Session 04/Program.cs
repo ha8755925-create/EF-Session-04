@@ -168,35 +168,35 @@ public class Program
 
     #region Option 3: Update Account Status
 
-    private static void UpdateAccountStatus()
-    {
-        Console.WriteLine("\n Update Account Status ");
+    //private static void UpdateAccountStatus()
+    //{
+    //    Console.WriteLine("\n Update Account Status ");
 
-        var accountNumber = ConsoleHelper.ReadString("Account Number", 20);
-        var customerId = ConsoleHelper.ReadInt("Customer Id");
+    //    var accountNumber = ConsoleHelper.ReadString("Account Number", 20);
+    //    var customerId = ConsoleHelper.ReadInt("Customer Id");
 
-        var link = _context.CustomerAccounts
-            .FirstOrDefault(ca => ca.AccountNumber == accountNumber && ca.CustomerId == customerId);
+    //    var link = _context.CustomerAccounts
+    //        .FirstOrDefault(ca => ca.AccountNumber == accountNumber && ca.CustomerId == customerId);
 
-        if (link is null)
-        {
-            ConsoleHelper.Error("  No account found for this customer with that account number.");
-            return;
-        }
+    //    if (link is null)
+    //    {
+    //        ConsoleHelper.Error("  No account found for this customer with that account number.");
+    //        return;
+    //    }
 
-        var newStatus = ConsoleHelper.ReadEnum<AccountStatus>("New Status");
+    //    var newStatus = ConsoleHelper.ReadEnum<AccountStatus>("New Status");
 
-        if (link.AccountStatus == newStatus)
-        {
-            ConsoleHelper.Info($"Status is already {newStatus}. Nothing changed.");
-            return;
-        }
+    //    if (link.AccountStatus == newStatus)
+    //    {
+    //        ConsoleHelper.Info($"Status is already {newStatus}. Nothing changed.");
+    //        return;
+    //    }
 
-        link.AccountStatus = newStatus;     
-        _context.SaveChanges();
+    //    link.AccountStatus = newStatus;     
+    //    _context.SaveChanges();
 
-        ConsoleHelper.Success($"Status updated to {newStatus}.");
-    }
+    //    ConsoleHelper.Success($"Status updated to {newStatus}.");
+    //}
 
     #endregion
 
