@@ -202,53 +202,53 @@ public class Program
 
     #region Option 4: Remove an Account from a Customer (Eager Loading)
 
-    private static void RemoveAccount()
-    {
-        Console.WriteLine("\n Remove Account From Customer ");
+    //private static void RemoveAccount()
+    //{
+    //    Console.WriteLine("\n Remove Account From Customer ");
 
-        var accountNumber = ConsoleHelper.ReadString("Account Number", 20);
-        var customerId = ConsoleHelper.ReadInt("Customer Id");
+    //    var accountNumber = ConsoleHelper.ReadString("Account Number", 20);
+    //    var customerId = ConsoleHelper.ReadInt("Customer Id");
 
         
-        var link = _context.CustomerAccounts
-            .Include(ca => ca.Account)
-                .ThenInclude(a => a.CustomerAccounts)       
-            .Include(ca => ca.Account)
-                .ThenInclude(a => a.Transactions)           
-            .FirstOrDefault(ca => ca.AccountNumber == accountNumber && ca.CustomerId == customerId);
+    //    var link = _context.CustomerAccounts
+    //        .Include(ca => ca.Account)
+    //            .ThenInclude(a => a.CustomerAccounts)       
+    //        .Include(ca => ca.Account)
+    //            .ThenInclude(a => a.Transactions)           
+    //        .FirstOrDefault(ca => ca.AccountNumber == accountNumber && ca.CustomerId == customerId);
 
-        if (link is null)
-        {
-            ConsoleHelper.Error("  No account found for this customer with that account number.");
-            return;
-        }
+    //    if (link is null)
+    //    {
+    //        ConsoleHelper.Error("  No account found for this customer with that account number.");
+    //        return;
+    //    }
 
-        var account = link.Account;
-        var hasOtherOwners = account.CustomerAccounts.Any(ca => ca.CustomerId != customerId);
+    //    var account = link.Account;
+    //    var hasOtherOwners = account.CustomerAccounts.Any(ca => ca.CustomerId != customerId);
 
-        _context.CustomerAccounts.Remove(link);            
-        var removedAccount = false;
-        var keptBecauseTransactions = false;
+    //    _context.CustomerAccounts.Remove(link);            
+    //    var removedAccount = false;
+    //    var keptBecauseTransactions = false;
 
-        if (!hasOtherOwners)                               
-        {
-            if (account.Transactions.Count > 0)
-                keptBecauseTransactions = true;             
-            else
-            {
-                _context.Accounts.Remove(account);
-                removedAccount = true;
-            }
-        }
+    //    if (!hasOtherOwners)                               
+    //    {
+    //        if (account.Transactions.Count > 0)
+    //            keptBecauseTransactions = true;             
+    //        else
+    //        {
+    //            _context.Accounts.Remove(account);
+    //            removedAccount = true;
+    //        }
+    //    }
 
-        _context.SaveChanges();
+    //    _context.SaveChanges();
 
-        ConsoleHelper.Success("  Ownership link deleted.");
-        if (removedAccount)
-            ConsoleHelper.Info($"      That was the last owner — account '{accountNumber}' was also removed.");
-        else if (keptBecauseTransactions)
-            ConsoleHelper.Info($"      That was the last owner, but account '{accountNumber}' has transactions so it was kept.");
-    }
+    //    ConsoleHelper.Success("  Ownership link deleted.");
+    //    if (removedAccount)
+    //        ConsoleHelper.Info($"      That was the last owner — account '{accountNumber}' was also removed.");
+    //    else if (keptBecauseTransactions)
+    //        ConsoleHelper.Info($"      That was the last owner, but account '{accountNumber}' has transactions so it was kept.");
+    //}
 
     #endregion
 
