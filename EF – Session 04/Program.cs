@@ -74,41 +74,41 @@ public class Program
 
     #region Option 1: Add a new Customer
 
-    private static void AddCustomer()
-    {
-        Console.WriteLine("\n Add New Customer ");
+    //private static void AddCustomer()
+    //{
+    //    Console.WriteLine("\n Add New Customer ");
 
-        var fullName = ConsoleHelper.ReadString("Full Name");
-        var nationalId = ConsoleHelper.ReadDigits("National ID", 10, 14);
+    //    var fullName = ConsoleHelper.ReadString("Full Name");
+    //    var nationalId = ConsoleHelper.ReadDigits("National ID", 10, 14);
 
-        if (_context.Customers.Any(c => c.NationalId == nationalId))
-        {
-            ConsoleHelper.Error("  A customer with this National ID already exists.");
-            return;
-        }
+    //    if (_context.Customers.Any(c => c.NationalId == nationalId))
+    //    {
+    //        ConsoleHelper.Error("  A customer with this National ID already exists.");
+    //        return;
+    //    }
 
-        var dob = ConsoleHelper.ReadDate("Date of Birth");
-        var email = ConsoleHelper.ReadEmail("Email");
-        var phone = ConsoleHelper.ReadPhone("Phone");
-        var address = ConsoleHelper.ReadString("Address", 200);
-        var type = ConsoleHelper.ReadEnum<CustomerType>("Customer Type");
+    //    var dob = ConsoleHelper.ReadDate("Date of Birth");
+    //    var email = ConsoleHelper.ReadEmail("Email");
+    //    var phone = ConsoleHelper.ReadPhone("Phone");
+    //    var address = ConsoleHelper.ReadString("Address", 200);
+    //    var type = ConsoleHelper.ReadEnum<CustomerType>("Customer Type");
 
-        var customer = new Customer
-        {
-            FullName = fullName,
-            NationalId = nationalId,
-            DateOfBirth = dob,
-            Email = email,
-            PhoneNumber = phone,
-            Address = address,
-            CustomerType = type
-        };
+    //    var customer = new Customer
+    //    {
+    //        FullName = fullName,
+    //        NationalId = nationalId,
+    //        DateOfBirth = dob,
+    //        Email = email,
+    //        PhoneNumber = phone,
+    //        Address = address,
+    //        CustomerType = type
+    //    };
 
-        _context.Customers.Add(customer);
-        _context.SaveChanges();
+    //    _context.Customers.Add(customer);
+    //    _context.SaveChanges();
 
-        ConsoleHelper.Success($"\nCustomer created successfully. CustomerId = {customer.Id}");
-    }
+    //    ConsoleHelper.Success($"\nCustomer created successfully. CustomerId = {customer.Id}");
+    //}
 
     #endregion
 
