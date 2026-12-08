@@ -113,56 +113,56 @@ public class Program
     #endregion
 
     #region Option 2: Open a new Account for a Customer
-    private static void OpenAccount()
-    {
-        Console.WriteLine("\n--- Open New Account ---");
+    //private static void OpenAccount()
+    //{
+    //    Console.WriteLine("\n--- Open New Account ---");
 
-        var accountNumber = ConsoleHelper.ReadString("Account Number", 20);
-        var accountType = ConsoleHelper.ReadEnum<AccountType>("Account Type");
-        var branchCode = ConsoleHelper.ReadString("Branch Code", 10).ToUpper();
-        var customerId = ConsoleHelper.ReadInt("Customer Id");
-        var ownership = ConsoleHelper.ReadEnum<OwnershipType>("Ownership Role");
+    //    var accountNumber = ConsoleHelper.ReadString("Account Number", 20);
+    //    var accountType = ConsoleHelper.ReadEnum<AccountType>("Account Type");
+    //    var branchCode = ConsoleHelper.ReadString("Branch Code", 10).ToUpper();
+    //    var customerId = ConsoleHelper.ReadInt("Customer Id");
+    //    var ownership = ConsoleHelper.ReadEnum<OwnershipType>("Ownership Role");
 
-        ConsoleHelper.Info($"Validating branch '{branchCode}' and customer #{customerId}...");
+    //    ConsoleHelper.Info($"Validating branch '{branchCode}' and customer #{customerId}...");
 
-        if (!_context.Branches.Any(b => b.Code == branchCode))
-        {
-            ConsoleHelper.Error($"  Branch '{branchCode}' does not exist.");
-            return;
-        }
-        if (!_context.Customers.Any(c => c.Id == customerId))
-        {
-            ConsoleHelper.Error($"  Customer #{customerId} does not exist.");
-            return;
-        }
-        if (_context.Accounts.Any(a => a.AccountNumber == accountNumber))
-        {
-            ConsoleHelper.Error($"  Account '{accountNumber}' already exists.");
-            return;
-        }
+    //    if (!_context.Branches.Any(b => b.Code == branchCode))
+    //    {
+    //        ConsoleHelper.Error($"  Branch '{branchCode}' does not exist.");
+    //        return;
+    //    }
+    //    if (!_context.Customers.Any(c => c.Id == customerId))
+    //    {
+    //        ConsoleHelper.Error($"  Customer #{customerId} does not exist.");
+    //        return;
+    //    }
+    //    if (_context.Accounts.Any(a => a.AccountNumber == accountNumber))
+    //    {
+    //        ConsoleHelper.Error($"  Account '{accountNumber}' already exists.");
+    //        return;
+    //    }
 
-        var account = new Account
-        {
-            AccountNumber = accountNumber,
-            AccountType = accountType,
-            BranchCode = branchCode,
-            CurrentBalance = 0,
-            OpeningDate = DateTime.Now
-        };
+    //    var account = new Account
+    //    {
+    //        AccountNumber = accountNumber,
+    //        AccountType = accountType,
+    //        BranchCode = branchCode,
+    //        CurrentBalance = 0,
+    //        OpeningDate = DateTime.Now
+    //    };
 
-        account.CustomerAccounts.Add(new CustomerAccount
-        {
-            CustomerId = customerId,
-            OwnershipType = ownership,
-            OwnershipStartDate = DateTime.Now,
-            AccountStatus = AccountStatus.Active
-        });
+    //    account.CustomerAccounts.Add(new CustomerAccount
+    //    {
+    //        CustomerId = customerId,
+    //        OwnershipType = ownership,
+    //        OwnershipStartDate = DateTime.Now,
+    //        AccountStatus = AccountStatus.Active
+    //    });
 
-        _context.Accounts.Add(account);
-        _context.SaveChanges();
+    //    _context.Accounts.Add(account);
+    //    _context.SaveChanges();
 
-        ConsoleHelper.Success($"Account '{accountNumber}' created and linked to customer {customerId} as {ownership} owner.");
-    }
+    //    ConsoleHelper.Success($"Account '{accountNumber}' created and linked to customer {customerId} as {ownership} owner.");
+    //}
 
     #endregion
 
